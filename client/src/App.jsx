@@ -14,7 +14,7 @@ function App() {
     }
 
     try{
-      const response = await fetch('/api/test', {
+      const response = await fetch('/api/auth/connect', {
         method: 'POST',
         headers: {'Content-type': 'application/json'},
         body: JSON.stringify(userDetails)
@@ -26,7 +26,7 @@ function App() {
       const resJson = await response.json()
       alert(resJson.message)
     }catch(e){
-      console.log(e.message)
+      console.log(e.message);
     }
   }
 
@@ -42,10 +42,10 @@ function App() {
       </ul>
       <form onSubmit={handleSubmit}>
         <label>Email</label>
-        <input type="email" onChange={({target}) => setEmailInp(target.value)} value={emailInp}/>
+        <input type="email" required onChange={({target}) => setEmailInp(target.value)} value={emailInp}/>
         <br />
         <label>App password</label>
-        <input type="password" onChange={({target}) => setPassInp(target.value)} value={passInp}/>
+        <input type="password" required onChange={({target}) => setPassInp(target.value)} value={passInp}/>
         <br />
         <button>Submit</button>
       </form>
