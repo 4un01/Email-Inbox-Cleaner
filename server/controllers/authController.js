@@ -48,7 +48,8 @@ const connect = async (req, res) => {
         // Converts it into an array than sorts it from largest to smallest
         const emailTrackerArr = (Object.entries(emailTracker)).sort((a, b) => b[1].count - a[1].count);
 
-        console.log(emailTrackerArr)
+        console.log(emailTrackerArr.slice(0, 5));
+        res.status(200).json(emailTrackerArr.slice(0, 5));
 
     }catch(e){
         console.log(e.message)
@@ -60,8 +61,6 @@ const connect = async (req, res) => {
 
     await client.logout();
     console.log('Disconnected');
-
-    res.status(200).json({message: 'success'});
 }
 
 export default connect
