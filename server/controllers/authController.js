@@ -1,7 +1,7 @@
 import express from 'express';
 import { ImapFlow } from 'imapflow';
 
-// Connect to Googles mail server
+// Connect to Googles mail server and find out whose serving the most mail
 const connect = async (req, res) => {
     const {email, password} = req.body;
 
@@ -32,21 +32,21 @@ const connect = async (req, res) => {
             return;
         }
        
-        // Fetch email number 1 to 2000, and than check if it is already in the object, If it is than increase the count by 1, if it isnt thsn create a new key calue pair
-        for await (let message of client.fetch('1:2000', {envelope: true})){
-            const email = message.envelope.from?.[0]?.address;
-            if (email === undefined) return;
+        // Fetch email number 1 to 2000, and than check if it is already in the object, If it is than increase the count by 1, if it isnt thsn create a new key value pair
+        for await (let message of client.fetch('1:*', {envelope: true})){
+            const name = message.envelope.from?.[0]?.name
+            const emailAddress = message.envelope.from?.[0]?.address;
+            if (!emailAddress || emailAddress === email) continue;
 
-            if(emailTracker[email]){
-                emailTracker[email]++
+            if(emailTracker[emailAddress]){
+                emailTracker[emailAddress].count++
             }else{
-                emailTracker[email] = 1;
+                emailTracker[emailAddress] = {count: 1, name: name};
             }
         }
-        //console.log(emailTracker);
 
         // Converts it into an array than sorts it from largest to smallest
-        const emailTrackerArr = (Object.entries(emailTracker)).sort((a, b) => b[1] - a[1]);
+        const emailTrackerArr = (Object.entries(emailTracker)).sort((a, b) => b[1].count - a[1].count);
 
         console.log(emailTrackerArr)
 

@@ -49,8 +49,6 @@ function App() {
         <br />
         <button>Submit</button>
       </form>
-      <h3>{emailInp}</h3>
-      <h3>{passInp}</h3>
     </div>
   )
 }
