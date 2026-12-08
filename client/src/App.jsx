@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { scan } from './api'
 import './App.css'
 
 function App() {
@@ -16,16 +17,7 @@ function App() {
     }
 
     try{
-      const response = await fetch('/api/auth/connect', {
-        method: 'POST',
-        headers: {'Content-type': 'application/json'},
-        body: JSON.stringify(userDetails)
-      })
-      if(!response.ok){
-        const resErrJson = await response.json();
-        throw resErrJson;
-      }
-      const resJson = await response.json()
+      const resJson = await scan(userDetails);
       //alert(resJson.message)
       setResults(resJson)
     }catch(e){
