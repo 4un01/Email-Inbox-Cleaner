@@ -22,6 +22,6 @@ export function scan(userDetails) {
 }
 
 // Moves every email from the given senders to the Bin
-export function deleteSenders(email, password, addresses) {
-    return postJson('/api/emails/trash', { email, password, addresses });
+export function deleteSenders(userDetails) {
+    return postJson('/api/emails/trash', userDetails);
 }

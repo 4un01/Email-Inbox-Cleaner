@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { scan } from './api'
+import { scan, deleteSenders } from './api'
 import './App.css'
 
 function App() {
@@ -22,6 +22,21 @@ function App() {
       setResults(resJson)
     }catch(e){
       console.log(e.message);
+    }
+  }
+
+  const handleDelete = async () => {
+    const userDetails = {
+      email: emailInp,
+      password: passInp,
+      addresses: selectedAddress
+    }
+
+    try{
+      const resJson = await deleteSenders(userDetails);
+      alert(resJson.message);
+    }catch(e){
+      console.log(e.message)
     }
   }
 
@@ -63,7 +78,7 @@ function App() {
         </div>
       ))}
       <h2>{selectedAddress}</h2>
-      <button>Delete</button>
+      <button onClick={handleDelete}>Delete</button>
     </div>
   )
 }
