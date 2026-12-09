@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { scan, deleteSenders } from './api'
 import './App.css'
 
 function App() {
   const [emailInp, setEmailInp] = useState('');
   const [passInp, setPassInp] = useState('');
+  const [results, setResults] = useState();
+  const [selectedAddress, setSelectedAddress] = useState([]);
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -14,20 +17,37 @@ function App() {
     }
 
     try{
-      const response = await fetch('/api/auth/connect', {
-        method: 'POST',
-        headers: {'Content-type': 'application/json'},
-        body: JSON.stringify(userDetails)
-      })
-      if(!response.ok){
-        const resErrJson = await response.json();
-        throw resErrJson;
-      }
-      const resJson = await response.json()
-      alert(resJson.message)
+      const resJson = await scan(userDetails);
+      //alert(resJson.message)
+      setResults(resJson)
     }catch(e){
       console.log(e.message);
     }
+  }
+
+  const handleDelete = async () => {
+    const userDetails = {
+      email: emailInp,
+      password: passInp,
+      addresses: selectedAddress
+    }
+
+    try{
+      const resJson = await deleteSenders(userDetails);
+      alert(resJson.message);
+    }catch(e){
+      console.log(e.message)
+    }
+  }
+
+  const handleSelectingCheck = (address) => {
+    setSelectedAddress((prev) => {
+      if(prev.includes(address)){
+        return prev.filter(p => p !== address);
+      }else{
+        return [...prev, address];
+      }
+    })
   }
 
   return (
@@ -49,8 +69,16 @@ function App() {
         <br />
         <button>Submit</button>
       </form>
-      <h3>{emailInp}</h3>
-      <h3>{passInp}</h3>
+      {results && results.map(r => (
+        <div>
+          <input type="checkbox" onChange={() => handleSelectingCheck(r[0])}/>
+          <h3>
+            {!r[1].name ? `${r[0]} has sent you ${r[1].count} emails` : `${r[1].name} has sent you ${r[1].count} emails from ${r[0]}`}
+          </h3>
+        </div>
+      ))}
+      <h2>{selectedAddress}</h2>
+      <button onClick={handleDelete}>Delete</button>
     </div>
   )
 }
