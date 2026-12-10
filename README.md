@@ -2,7 +2,7 @@
 
 ## About this project
 
-In this project I will be using the IMAP (Interner Message Access Protocol) to clean and organise a persons email (gmail, outlook, hotmail etc). I'm using IMAP instead of the many available apis for several of these mail apps because I want the tool to be able to be used on a variety of different email clients. The tech stack used is MERN (MongoDB, Express.js, React, Node.js) however this might change as I do not intend to store any data about the users email or password as that could violate privacy laws as well as my own ethics.
+In this project I will be using the IMAP (Interner Message Access Protocol) to clean and organise a persons email (gmail, outlook, hotmail etc). I'm using IMAP instead of the many available apis for several of these mail apps because I want the tool to be able to be used on a variety of different email clients. The tech stack used is ERN (Express.js, React, Node.js) I dont use any kind of storage system as I do not intend to store any data about the users email or password as that could violate privacy laws as well as my own ethics.
 
 ## Setup
 
