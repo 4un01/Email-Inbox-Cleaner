@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { scan, deleteSenders } from './api'
+import Connect from './Connect.jsx';
 import './App.css'
 
 function App() {
@@ -60,15 +61,8 @@ function App() {
         <li>Enter the name of the app you're creating the app password for and click on "Create". The name is just a label for you, e.g. "Inbox Cleaner"</li>
         <li>Copy the 16-character password straight away. In case you've accidentally closed the window too early, you have to go back to step 1 and create another Gmail app password</li>
       </ul>
-      <form onSubmit={handleSubmit}>
-        <label>Email</label>
-        <input type="email" required onChange={({target}) => setEmailInp(target.value)} value={emailInp}/>
-        <br />
-        <label>App password</label>
-        <input type="password" required onChange={({target}) => setPassInp(target.value)} value={passInp}/>
-        <br />
-        <button>Submit</button>
-      </form>
+      <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />
+
       {results && results.map(r => (
         <div>
           <input type="checkbox" onChange={() => handleSelectingCheck(r[0])}/>

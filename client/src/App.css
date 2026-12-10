@@ -1,0 +1,22 @@
+:root{
+    --bg: #111018;
+    --crd: #1d1b2b;
+    --accent: #a78bfa;
+    --txt: #f5f5f7;
+    --txt2: #a1a1b5;
+    --font: 'Inter', system-ui, sans-serif;
+}
+
+body{
+    height: 100%;
+    margin: 0 auto;
+    background-color: var(--bg);
+    color: var(--txt);
+    font-family: var(--font);
+    box-sizing: border-box;
+}
+
+button, input{
+    font: inherit;
+    color: inherit;
+}
