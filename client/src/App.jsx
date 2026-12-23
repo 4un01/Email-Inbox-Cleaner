@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { scan, deleteSenders } from './api'
 import Connect from './Connect.jsx';
 import Scanning from './Scanning.jsx';
+import Results from './Results.jsx';
 import './App.css'
 
 function App() {
@@ -56,17 +57,7 @@ function App() {
     <div>
       <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />
       <Scanning />
-
-      {results && results.map(r => (
-        <div>
-          <input type="checkbox" onChange={() => handleSelectingCheck(r[0])}/>
-          <h3>
-            {!r[1].name ? `${r[0]} has sent you ${r[1].count} emails` : `${r[1].name} has sent you ${r[1].count} emails from ${r[0]}`}
-          </h3>
-        </div>
-      ))}
-      <h2>{selectedAddress}</h2>
-      <button onClick={handleDelete}>Delete</button>
+      <Results results={results} handleCheck={handleSelectingCheck} selectedAddress={selectedAddress} handleDelete={handleDelete}/>
     </div>
   )
 }
