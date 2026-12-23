@@ -7,13 +7,14 @@
     --font: 'Inter', system-ui, sans-serif;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+
 body{
     height: 100%;
     margin: 0 auto;
     background-color: var(--bg);
     color: var(--txt);
     font-family: var(--font);
-    box-sizing: border-box;
 }
 
 button, input{

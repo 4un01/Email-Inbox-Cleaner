@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { scan, deleteSenders } from './api'
 import Connect from './Connect.jsx';
+import Scanning from './Scanning.jsx';
 import './App.css'
 
 function App() {
@@ -53,15 +54,8 @@ function App() {
 
   return (
     <div>
-      <h1>Inbox cleaner</h1>
-      <h3>To clean your inbox please provide you email and app password. To get your app password follow the instructions below: </h3>
-      <ul>
-        <li>Turn on 2 step verification</li>
-        <li>Go to myaccount.google.com/apppasswords</li>
-        <li>Enter the name of the app you're creating the app password for and click on "Create". The name is just a label for you, e.g. "Inbox Cleaner"</li>
-        <li>Copy the 16-character password straight away. In case you've accidentally closed the window too early, you have to go back to step 1 and create another Gmail app password</li>
-      </ul>
       <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />
+      <Scanning />
 
       {results && results.map(r => (
         <div>
