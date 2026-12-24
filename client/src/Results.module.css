@@ -1,0 +1,57 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    width: fit-content;
+    padding: 20px;
+    
+    background-color: var(--crd);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+}
+
+.email{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font-family: var(--font);
+    font-size: 1.5em;
+}
+
+.checkbox{
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    background-color: var(--bg);
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+}
+.checkbox:checked {
+    background-color: var(--accent);
+    border: 2px solid var(--bg);
+    background-image: url('./assets/check-solid-full.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 75%;
+}
+
+.btnContainer{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.btn{
+    width: 30%;
+    background-color: var(--accent);
+    border: 1px solid var(--bg);
+    border-radius: 5px;
+    padding: 10px;
+    font-family: var(--font);
+    font-size: 1.7em;
+    color: var(--bg);
+    font-weight: bold;
+}
