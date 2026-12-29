@@ -4,6 +4,7 @@ import Connect from './Connect.jsx';
 import Loading from './Loading.jsx';
 import Results from './Results.jsx';
 import Done from './Done.jsx';
+import Navbar from './Navbar.jsx';
 import './App.css'
 
 function App() {
@@ -68,6 +69,7 @@ function App() {
 
   return (
     <div>
+      <Navbar />
       {page === 'Connect' && <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />}
       {page === 'Scanning' && <Loading message="Scanning your inbox..." />}
       {page === 'Deleting' && <Loading message="Moving emails to the Bin…" />}

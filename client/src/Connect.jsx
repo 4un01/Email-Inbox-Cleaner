@@ -3,7 +3,7 @@ import styles from './Connect.module.css'
 export default function Connect({email, pass, setEmail, setPass, handleSubmit}){
     return(
     <div className={styles.container}>
-        <h1 className={styles.h1}>Inbox cleaner</h1>
+        <h1 className={styles.h1}>Connect Your Account</h1>
 
         <form onSubmit={handleSubmit} className={styles.formContainer}>
             <h3 className={styles.h3}>Connect your Gmail with an app password</h3>
