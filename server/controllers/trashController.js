@@ -39,7 +39,7 @@ const trash = async (req, res) => {
             const adressUids = await client.search({from: address, flagged: false}, {uid: true});
             uidsToMove.push(...adressUids)
         }
-        console.log(uidsToMove);
+        console.log(uidsToMove.slice(0,5));
         if(uidsToMove.length === 0) {
             return res.status(200).json({ message: 'No emails to move' });
         }

@@ -32,7 +32,6 @@ const scan = async (req, res) => {
         // Converts it into an array than sorts it from largest to smallest
         const emailTrackerArr = (Object.entries(emailTracker)).sort((a, b) => b[1].count - a[1].count);
 
-        console.log(emailTrackerArr.slice(0, 5));
         res.status(200).json(emailTrackerArr.slice(0, 5));
 
     }catch(e){
