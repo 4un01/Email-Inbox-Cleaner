@@ -1,6 +1,6 @@
 import styles from './Connect.module.css'
 
-export default function Connect({email, pass, setEmail, setPass, handleSubmit}){
+export default function Connect({email, pass, setEmail, setPass, handleSubmit, error}){
     return(
     <div className={styles.container}>
         <h1 className={styles.h1}>Connect Your Account</h1>
@@ -17,6 +17,7 @@ export default function Connect({email, pass, setEmail, setPass, handleSubmit}){
             <div className={styles.btnContainer}>
                 <button className={styles.btn}>Submit</button>
             </div>
+            {error && <p className={styles.error}>{error}</p>}
 
             <hr className={styles.hr}/>
             <h3 className={styles.appPassH3}>How to get an app password</h3>

@@ -103,3 +103,7 @@ input::placeholder{
 .appPassLink{
     color: var(--txt2);
 }
+
+.error{
+    color: #f87171;
+}
