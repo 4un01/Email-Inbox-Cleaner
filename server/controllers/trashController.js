@@ -56,7 +56,7 @@ const trash = async (req, res) => {
 
     }catch(e){
         console.log(e.message);
-        res.status(500).json({message: 'Something went wrong please try again'});
+        res.status(500).json({message: e.message});
     }finally{
         lock?.release();
         await client.logout();

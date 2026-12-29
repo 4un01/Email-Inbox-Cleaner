@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { scan, deleteSenders } from './api'
 import Connect from './Connect.jsx';
-import Scanning from './Scanning.jsx';
+import Loading from './Loading.jsx';
 import Results from './Results.jsx';
 import Done from './Done.jsx';
 import './App.css'
@@ -12,7 +12,7 @@ function App() {
   const [results, setResults] = useState();
   const [selectedAddress, setSelectedAddress] = useState([]);
   const [doneMsg, setDoneMsg] = useState('');
-  const [page, setPage] = useState('');
+  const [page, setPage] = useState('Connect');
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -22,10 +22,13 @@ function App() {
       password: passInp
     }
 
+    setPage('Scanning');
+
     try{
       const resJson = await scan(userDetails);
-      //alert(resJson.message)
-      setResults(resJson)
+      setResults(resJson);
+      setPage('Results');
+
     }catch(e){
       console.log(e.message);
     }
@@ -37,12 +40,19 @@ function App() {
       password: passInp,
       addresses: selectedAddress
     }
+    
+    setPage('Deleting');
 
     try{
       const resJson = await deleteSenders(userDetails);
       setDoneMsg(resJson.message);
+      setPage('Done');
+      setSelectedAddress([]);
     }catch(e){
-      console.log(e.message)
+      console.log(e.message);
+      setDoneMsg(e.message);
+      setPage('Done');
+      setSelectedAddress([]);
     }
   }
 
@@ -58,10 +68,11 @@ function App() {
 
   return (
     <div>
-      <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />
-      <Scanning />
-      <Results results={results} handleCheck={handleSelectingCheck} selectedAddress={selectedAddress} handleDelete={handleDelete}/>
-      <Done doneMsg={doneMsg} />
+      {page === 'Connect' && <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />}
+      {page === 'Scanning' && <Loading message="Scanning your inbox..." />}
+      {page === 'Deleting' && <Loading message="Moving emails to the Bin…" />}
+      {page === 'Results' && <Results results={results} handleCheck={handleSelectingCheck} selectedAddress={selectedAddress} handleDelete={handleDelete} />}
+      {page === 'Done' && <Done doneMsg={doneMsg} handleSubmit={handleSubmit}/>}
     </div>
   )
 }

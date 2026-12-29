@@ -1,10 +1,37 @@
+.root{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 50px;
+}
+
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 45%;
+
+}
+
+.title{
+    font-size: 4em;
+    margin-bottom: -5px;
+}
+.body{
+    font-size: 1.6em;
+    color: var(--txt2);
+}
+
 .container{
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
 
-    width: fit-content;
+    width: 45%;
     padding: 20px;
     
     background-color: var(--crd);
@@ -48,7 +75,7 @@
     width: 30%;
     background-color: var(--accent);
     border: 1px solid var(--bg);
-    border-radius: 5px;
+    border-radius: 8px;
     padding: 10px;
     font-family: var(--font);
     font-size: 1.7em;
