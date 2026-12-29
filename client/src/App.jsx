@@ -32,6 +32,8 @@ function App() {
 
     }catch(e){
       console.log(e.message);
+      setPage('Connect');
+      alert(e.message);
     }
   }
 
@@ -69,7 +71,7 @@ function App() {
 
   return (
     <div>
-      <Navbar />
+      <Navbar setPage={setPage} />
       {page === 'Connect' && <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />}
       {page === 'Scanning' && <Loading message="Scanning your inbox..." />}
       {page === 'Deleting' && <Loading message="Moving emails to the Bin…" />}

@@ -1,0 +1,14 @@
+{
+  "name": "inbox-cleaner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find the senders filling your Gmail inbox and move their emails to the Bin",
+  "scripts": {
+    "setup": "npm install --prefix client && npm install --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm run build && npm start --prefix server"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
