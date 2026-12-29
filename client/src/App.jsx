@@ -1,5 +1,10 @@
 import { useState } from 'react'
 import { scan, deleteSenders } from './api'
+import Connect from './Connect.jsx';
+import Loading from './Loading.jsx';
+import Results from './Results.jsx';
+import Done from './Done.jsx';
+import Navbar from './Navbar.jsx';
 import './App.css'
 
 function App() {
@@ -7,6 +12,8 @@ function App() {
   const [passInp, setPassInp] = useState('');
   const [results, setResults] = useState();
   const [selectedAddress, setSelectedAddress] = useState([]);
+  const [doneMsg, setDoneMsg] = useState('');
+  const [page, setPage] = useState('Connect');
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -16,10 +23,13 @@ function App() {
       password: passInp
     }
 
+    setPage('Scanning');
+
     try{
       const resJson = await scan(userDetails);
-      //alert(resJson.message)
-      setResults(resJson)
+      setResults(resJson);
+      setPage('Results');
+
     }catch(e){
       console.log(e.message);
     }
@@ -31,12 +41,19 @@ function App() {
       password: passInp,
       addresses: selectedAddress
     }
+    
+    setPage('Deleting');
 
     try{
       const resJson = await deleteSenders(userDetails);
-      alert(resJson.message);
+      setDoneMsg(resJson.message);
+      setPage('Done');
+      setSelectedAddress([]);
     }catch(e){
-      console.log(e.message)
+      console.log(e.message);
+      setDoneMsg(e.message);
+      setPage('Done');
+      setSelectedAddress([]);
     }
   }
 
@@ -52,33 +69,12 @@ function App() {
 
   return (
     <div>
-      <h1>Inbox cleaner</h1>
-      <h3>To clean your inbox please provide you email and app password. To get your app password follow the instructions below: </h3>
-      <ul>
-        <li>Turn on 2 step verification</li>
-        <li>Go to myaccount.google.com/apppasswords</li>
-        <li>Enter the name of the app you're creating the app password for and click on "Create". The name is just a label for you, e.g. "Inbox Cleaner"</li>
-        <li>Copy the 16-character password straight away. In case you've accidentally closed the window too early, you have to go back to step 1 and create another Gmail app password</li>
-      </ul>
-      <form onSubmit={handleSubmit}>
-        <label>Email</label>
-        <input type="email" required onChange={({target}) => setEmailInp(target.value)} value={emailInp}/>
-        <br />
-        <label>App password</label>
-        <input type="password" required onChange={({target}) => setPassInp(target.value)} value={passInp}/>
-        <br />
-        <button>Submit</button>
-      </form>
-      {results && results.map(r => (
-        <div>
-          <input type="checkbox" onChange={() => handleSelectingCheck(r[0])}/>
-          <h3>
-            {!r[1].name ? `${r[0]} has sent you ${r[1].count} emails` : `${r[1].name} has sent you ${r[1].count} emails from ${r[0]}`}
-          </h3>
-        </div>
-      ))}
-      <h2>{selectedAddress}</h2>
-      <button onClick={handleDelete}>Delete</button>
+      <Navbar />
+      {page === 'Connect' && <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />}
+      {page === 'Scanning' && <Loading message="Scanning your inbox..." />}
+      {page === 'Deleting' && <Loading message="Moving emails to the Bin…" />}
+      {page === 'Results' && <Results results={results} handleCheck={handleSelectingCheck} selectedAddress={selectedAddress} handleDelete={handleDelete} />}
+      {page === 'Done' && <Done doneMsg={doneMsg} handleSubmit={handleSubmit}/>}
     </div>
   )
 }
