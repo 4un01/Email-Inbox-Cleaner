@@ -10,6 +10,7 @@ import './App.css'
 function App() {
   const [emailInp, setEmailInp] = useState('');
   const [passInp, setPassInp] = useState('');
+  const [err, setErr] = useState('');
   const [results, setResults] = useState();
   const [selectedAddress, setSelectedAddress] = useState([]);
   const [doneMsg, setDoneMsg] = useState('');
@@ -24,6 +25,7 @@ function App() {
     }
 
     setPage('Scanning');
+    setErr('');
 
     try{
       const resJson = await scan(userDetails);
@@ -32,6 +34,8 @@ function App() {
 
     }catch(e){
       console.log(e.message);
+      setErr(e.message);
+      setPage('Connect');
     }
   }
 
@@ -67,10 +71,15 @@ function App() {
     })
   }
 
+  const goToConnect = () => {
+    setErr('');
+    setPage('Connect');
+  }
+
   return (
     <div>
-      <Navbar />
-      {page === 'Connect' && <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />}
+      <Navbar setPage={setPage} goToConnect={goToConnect} />
+      {page === 'Connect' && <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} error={err} />}
       {page === 'Scanning' && <Loading message="Scanning your inbox..." />}
       {page === 'Deleting' && <Loading message="Moving emails to the Bin…" />}
       {page === 'Results' && <Results results={results} handleCheck={handleSelectingCheck} selectedAddress={selectedAddress} handleDelete={handleDelete} />}
