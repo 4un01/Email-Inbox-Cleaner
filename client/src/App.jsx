@@ -3,6 +3,7 @@ import { scan, deleteSenders } from './api'
 import Connect from './Connect.jsx';
 import Scanning from './Scanning.jsx';
 import Results from './Results.jsx';
+import Done from './Done.jsx';
 import './App.css'
 
 function App() {
@@ -10,6 +11,8 @@ function App() {
   const [passInp, setPassInp] = useState('');
   const [results, setResults] = useState();
   const [selectedAddress, setSelectedAddress] = useState([]);
+  const [doneMsg, setDoneMsg] = useState('');
+  const [page, setPage] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -37,7 +40,7 @@ function App() {
 
     try{
       const resJson = await deleteSenders(userDetails);
-      alert(resJson.message);
+      setDoneMsg(resJson.message);
     }catch(e){
       console.log(e.message)
     }
@@ -58,6 +61,7 @@ function App() {
       <Connect email={emailInp} pass={passInp} setEmail={setEmailInp} setPass={setPassInp} handleSubmit={handleSubmit} />
       <Scanning />
       <Results results={results} handleCheck={handleSelectingCheck} selectedAddress={selectedAddress} handleDelete={handleDelete}/>
+      <Done doneMsg={doneMsg} />
     </div>
   )
 }
